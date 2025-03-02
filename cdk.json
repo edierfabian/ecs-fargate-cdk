@@ -1,5 +1,5 @@
 {
-  "app": "npx ts-node --prefer-ts-exts bin/ecs-fargate-cdk.ts",
+  "app": "npx ts-node --prefer-ts-exts bin/cdk-app.ts",
   "watch": {
     "include": [
       "**"
@@ -17,7 +17,10 @@
     ]
   },
   "context": {
-    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "vpcCidr": "10.0.0.0/16",
+    "numPublicSubnets": 2,
+    "numPrivateSubnets": 2,
+      "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
     "@aws-cdk/core:checkSecretUsage": true,
     "@aws-cdk/core:target-partitions": [
       "aws",
@@ -84,5 +87,7 @@
     "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": true,
     "@aws-cdk/core:enableAdditionalMetadataCollection": true,
     "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": true
+    
+  
   }
 }
